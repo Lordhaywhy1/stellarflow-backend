@@ -7,6 +7,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from src.api.v1.router import v1_router
 from src.cache.redis_cache import redis_cache
 
+import utils.transport
+import utils.session
 logger = logging.getLogger(__name__)
 
 

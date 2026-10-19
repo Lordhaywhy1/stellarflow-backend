@@ -160,6 +160,8 @@ async def lifespan(app: FastAPI):
     if _HAS_STREAMING_ROUTER:
         try:
             import os
+import utils.transport
+import utils.session
             redis_url = os.getenv("REDIS_URL", "redis://localhost:6379")
             await streaming_router.init_streaming_managers(redis_url=redis_url)
             log.info("WebSocket streaming managers initialized", redis_url=redis_url)
